@@ -1,10 +1,5 @@
 <?php
-/**
- * VISTA: comprobante PDF de un servicio (antes se armaba dentro del controlador).
- * Dibujar el PDF es presentación, igual que el HTML de las demás vistas.
- * Recibe $data de Servicios::pdfServicio(), preparado por ServiciosModel::datosComprobante():
- *   empresa, servicio, texto_estado, texto_tipo, pendiente.
- */
+
 $empresa  = $data['empresa'];
 $servicio = $data['servicio'];
 $tipo     = $data['texto_tipo'];

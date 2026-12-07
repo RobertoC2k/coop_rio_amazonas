@@ -1,10 +1,5 @@
 <?php
-/**
- * VISTA: reporte PDF de todos los servicios (antes se armaba dentro del controlador).
- * Dibujar el PDF es presentación, igual que el HTML de las demás vistas.
- * Recibe $data de Servicios::reporte(), preparado por ServiciosModel::datosReporte():
- *   empresa, servicios (cada uno con texto_estado, total y pendiente), totales y abonos.
- */
+
 $empresa = $data['empresa'];
 $totales = $data['totales'];
 
@@ -35,7 +30,6 @@ $pdf->SetFont('Arial', '', 12);
 $pdf->Cell(287, 5, 'Detalle de Servicios', 1, 1, 'C', true);
 $pdf->SetFont('Arial', '', 9);
 $pdf->SetFillColor(155, 155, 155);
-// Anchos de columna: suman 287 mm, el ancho útil de la hoja A4 horizontal
 $pdf->Cell(55, 5, 'Cliente', 1, 0, 'L', true);
 $pdf->Cell(22, 5, 'Placa', 1, 0, 'L', true);
 $pdf->Cell(40, 5, textoPdf('Vehículo'), 1, 0, 'L', true);

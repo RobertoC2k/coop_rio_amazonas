@@ -48,7 +48,7 @@
 											<span class="num"><small class="currency">$</small> <?php echo escapar($car['precio_dia']); ?></span>
 											<span class="per">/por dia</span>
 										</h3>
-										<!-- <span class="subheading">Recargos por combustible de $3/hora</span> -->
+										
 									</div>
 								</td>
 
@@ -59,7 +59,7 @@
 											<span class="num"><small class="currency">$</small> <?php echo escapar($car['precio_mes']); ?></span>
 											<span class="per">/por mes</span>
 										</h3>
-										<!-- <span class="subheading">Recargos por combustible de $3/hora</span> -->
+										
 									</div>
 								</td>
 							</tr>

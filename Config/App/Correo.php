@@ -7,16 +7,14 @@ require_once 'vendor/autoload.php';
 
 /**
  * Envío de correos con PHPMailer.
- * Reúne en un solo lugar la configuración SMTP (definida en Config/Config.php)
- * para que los modelos solo digan a quién, con qué asunto y qué mensaje.
+ * Reúne en un solo lugar la configuración SMTP
  */
 class Correo
 {
     /**
      * Envía un correo. Devuelve true si se envió, false si hubo un error.
      * - $responderA: correo al que se contestará (p. ej. el visitante que escribió
-     *   en Contacto). El remitente siempre es la cuenta SMTP de la cooperativa,
-     *   porque el servidor de correo rechaza remitentes que no son suyos.
+     *   en Contacto).
      * - $adjuntos: archivos generados en memoria, cada uno como
      *   array('contenido' => ..., 'nombre' => 'reserva.ics', 'tipo' => 'text/calendar').
      */

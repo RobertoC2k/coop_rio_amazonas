@@ -20,36 +20,31 @@ class MajorModel extends Query
      */
     public function registrarCliente(array $d)
     {
-        // 1. Campos obligatorios
+        // Campos obligatorios
         if (empty($d['cedula']) || empty($d['nombre']) || empty($d['telefono']) || empty($d['correo']) || empty($d['clave']) || empty($d['direccion'])) {
             return array('msg' => 'Todos los campos son requeridos', 'icono' => 'error');
         }
-        // La cédula identifica al cliente (igual que en el módulo Clientes del personal)
+        // La cédula identifica al cliente 
         if (!ctype_digit($d['cedula']) || strlen($d['cedula']) != 10) {
             return array('msg' => 'La cédula debe tener 10 dígitos', 'icono' => 'error');
         }
-        // 2. Correo válido y contraseña de al menos 6 caracteres
         if (filter_var($d['correo'], FILTER_VALIDATE_EMAIL) === false) {
             return array('msg' => 'Ingresa un correo valido', 'icono' => 'error');
         }
         if (mb_strlen($d['clave']) < 6) {
             return array('msg' => 'La contraseña debe tener al menos 6 caracteres', 'icono' => 'error');
         }
-        // 3. El correo no debe estar registrado (es el usuario para iniciar sesión)
         if (!empty($this->verify('correo', $d['correo']))) {
             return array('msg' => 'Ya tienes una cuenta', 'icono' => 'error');
         }
         $clave = hash("SHA256", $d['clave']);   // misma forma que usa el login
 
-        // 4. ¿La cédula ya existe? Evita el cliente duplicado cuando el personal ya lo había
-        //    registrado en el módulo Clientes (sin correo ni clave, porque ese formulario no los pide).
         $existente = $this->getClientePorCedula($d['cedula']);
         if (!empty($existente)) {
             if (!empty($existente['correo'])) {
                 return array('msg' => 'Ya tienes una cuenta con esa cédula. Inicia sesión', 'icono' => 'error');
             }
-            // Para unir se exige que el teléfono también coincida: así nadie puede quedarse
-            // con el registro de otra persona solo por conocer su cédula.
+
             if (!$this->mismoTelefono($existente['telefono'], $d['telefono'])) {
                 return array('msg' => 'Esa cédula ya está registrada en la cooperativa. Comunícate con nosotros para activar tu cuenta', 'icono' => 'error');
             }
@@ -59,18 +54,13 @@ class MajorModel extends Query
                 : array('msg' => 'Error al registrarse', 'icono' => 'error');
         }
 
-        // 5. Cliente nuevo
+        // Cliente nuevo
         $id = $this->register($d['cedula'], $d['nombre'], $d['correo'], $d['codphone'], $d['telefono'], $d['direccion'], $clave);
         return ($id > 0)
             ? array('msg' => 'Registrado con éxito', 'icono' => 'success')
             : array('msg' => 'Error al registrarse', 'icono' => 'error');
     }
 
-    /**
-     * Compara dos teléfonos sin importar el formato: solo cuentan los últimos 9 dígitos.
-     * Así "0984378505" (como lo escribe el personal) y "984378505" con +593 (como llega
-     * del formulario web con selector de país) se reconocen como el mismo número.
-     */
     public function mismoTelefono($a, $b)
     {
         $a = substr(preg_replace('/\D/', '', (string) $a), -9);

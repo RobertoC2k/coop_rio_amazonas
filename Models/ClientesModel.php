@@ -1,8 +1,5 @@
 <?php
 /**
- * Modelo de Clientes de la cooperativa.
- * Un cliente puede ser registrado por el personal (con su cédula) o registrarse
- * él mismo desde la página pública (con correo y contraseña).
  * Estados: 1 = Activo, 0 = Dado de baja.
  */
 class ClientesModel extends Query
