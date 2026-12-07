@@ -73,8 +73,8 @@ $pdf->Cell(135, 5, textoPdf('PENDIENTE: ' . number_format($data['pendiente'], 2)
 $pdf->Ln();
 $pdf->Cell(65, 5, textoPdf('_____________________________'), 0, 0, 'C');
 $pdf->Cell(65, 5, textoPdf('_____________________________'), 0, 1, 'C');
-$pdf->Cell(65, 5, textoPdf('Firma'), 0, 0, 'C');
-$pdf->Cell(65, 5, textoPdf('Huella'), 0, 1, 'C');
+$pdf->Cell(65, 5, textoPdf('Firma Cliente'), 0, 0, 'C');
+$pdf->Cell(65, 5, textoPdf('Cooperativa'), 0, 1, 'C');
 $pdf->Ln(2);
 $pdf->WriteHtml(textoPdf($empresa['mensaje']));
 
