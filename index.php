@@ -52,7 +52,7 @@ if ($nombreValido && file_exists($dirControllers)) {
         // Quedan fuera las páginas públicas sin sesión: login, registro web y contacto.
         $accionesGet = array('eliminar', 'finalizar', 'aprobar');
         $publicos    = array('Login', 'Major', 'Contact');
-        $cambiaDatos = $_SERVER['REQUEST_METHOD'] === 'POST' || in_array($metodo, $accionesGet);
+        $cambiaDatos = $_SERVER['REQUEST_METHOD'] === 'POST' || in_array(strtolower($metodo), $accionesGet);
         if ($cambiaDatos && !in_array($controller, $publicos) && !csrfValido()) {
             http_response_code(403);
             header('Content-Type: application/json; charset=utf-8');
